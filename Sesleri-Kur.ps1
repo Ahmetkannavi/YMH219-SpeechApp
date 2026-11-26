@@ -27,7 +27,7 @@ try {
         Install-Archive "https://alphacephei.com/vosk/models/$model.zip" $model $(if ($model -like "*-tr-*") { "final.mdl" } else { "am\final.mdl" })
     }
     $source = 'https://huggingface.co/rhasspy/piper-voices/resolve/5ec43b186ef915a195d3ddbcfd9916e76c503c3f'
-    foreach ($voice in 'tr/tr_TR/dfki/medium/tr_TR-dfki-medium','en/en_US/lessac/medium/en_US-lessac-medium','en/en_US/amy/medium/en_US-amy-medium') {
+    foreach ($voice in 'tr/tr_TR/dfki/medium/tr_TR-dfki-medium','en/en_US/lessac/medium/en_US-lessac-medium','en/en_US/amy/low/en_US-amy-low') {
         foreach ($suffix in '.onnx','.onnx.json') {
             $name = (Split-Path $voice -Leaf) + $suffix
             $target = Join-Path $root $name

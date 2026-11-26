@@ -16,7 +16,7 @@ internal static class SpeechEngine
 {
     private static readonly string Root = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "YMH219", "SesAtlas");
     public static readonly Voice[] Turkish = [new("DFKI", "tr_TR-dfki-medium")];
-    public static readonly Voice[] English = [new("Lessac", "en_US-lessac-medium"), new("Amy", "en_US-amy-medium")];
+    public static readonly Voice[] English = [new("Lessac", "en_US-lessac-medium"), new("Amy", "en_US-amy-low")];
 
     public static async Task Synthesize(string text, Voice voice, string output, CancellationToken token)
     {
@@ -66,7 +66,11 @@ internal static class SpeechEngine
         return new Model(path);
     }
 
-    private static string Words(string json) => JsonDocument.Parse(json).RootElement.GetProperty("text").GetString()?.Trim() ?? "";
+    private static string Words(string json)
+    {
+        using var doc = JsonDocument.Parse(json);
+        return doc.RootElement.GetProperty("text").GetString()?.Trim() ?? "";
+    }
 
     public static string TranscribeFile(string file, bool turkish, CancellationToken token)
     {
